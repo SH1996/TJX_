@@ -631,17 +631,18 @@
             <div class="status-left">
                 <div class="model-selector">
                     <select id="modelSelect">
-                        <option value="gpt-5">🌐 GPT-5 · 联网搜索</option>
-                        <option value="gemini-3.1-flash-lite-preview">⚡ Gemini 3.1 Flash Lite</option>
-                        <option value="gemini-3.1-pro-preview">💎 Gemini 3.1 Pro</option>
-                        <option value="gemini-3.1-pro-preview-thinking">🧠 Gemini 3.1 Pro Thinking</option>
-                        <option value="grok-4-fast-non-reasoning">⚡ Grok 4 Fast</option>
-                        <option value="grok-4-fast-reasoning">🧠 Grok 4 Fast Reasoning</option>
-                        <option value="grok-4-all">🦁 Grok 4 All</option>
-                        <option value="claude-opus-4-6">📝 Claude Opus 4.6</option>
-                        <option value="claude-opus-4-8">📝 Claude Opus 4.8</option>
+                        <option value="deepseek-v4-1-flash-uncensored">⚡ DeepSeek V4.1 Flash Uncensored</option>
+                        <option value="venice-uncensored-1-2">💚 Venice Uncensored 1.2 · 省钱</option>
+                        <option value="venice-uncensored-role-play">🎭 Venice Uncensored RolePlay</option>
+                        <option value="deepseek-v4-1-flash">⚡ DeepSeek V4.1 Flash</option>
                         <option value="deepseek-v4-flash">⚡ DeepSeek V4 Flash</option>
                         <option value="deepseek-v4-pro">💎 DeepSeek V4 Pro</option>
+                        <option value="glm-5-3-flash-uncensored">🧠 GLM 5.3 Flash Uncensored</option>
+                        <option value="gemma-4-uncensored">🌸 Gemma 4 Uncensored</option>
+                        <option value="z-ai-glm-5-3">💎 GLM 5.3</option>
+                        <option value="kimi-k3">🌙 Kimi K3</option>
+                        <option value="grok-4-7">🦁 Grok 4.7</option>
+                        <option value="qwen-3-8-max">🐉 Qwen 3.8 Max</option>
                         <option value="custom">✏️ 自定义模型...</option>
                     </select>
                     <input type="text" id="customModelInput" class="custom-model-input" placeholder="输入模型名称...">
@@ -676,7 +677,7 @@
             
             <div class="setting-item">
                 <label>API地址（可选）</label>
-                <input type="text" id="customApiUrl" placeholder="https://api.laozhang.ai/v1/chat/completions">
+                <input type="text" id="customApiUrl" placeholder="https://ai.susubun.com/v1/chat/completions">
             </div>
             <div class="setting-item">
                 <label>系统提示词</label>
@@ -761,21 +762,22 @@
             "use strict";
 
             const PRESET_MODELS = {
-                'gpt-5': { name:'gpt-5', display:'GPT-5', icon:'🌐', color:'#10a37f', maxTokens:8000, useResponsesAPI:true, webSearch:true },
-                'gemini-3.1-flash-lite-preview': { name:'gemini-3.1-flash-lite-preview', display:'Gemini 3.1 Flash Lite', icon:'⚡', color:'#4A90E2', maxTokens:8000 },
-                'gemini-3.1-pro-preview': { name:'gemini-3.1-pro-preview', display:'Gemini 3.1 Pro', icon:'💎', color:'#00bcd4', maxTokens:8000 },
-                'gemini-3.1-pro-preview-thinking': { name:'gemini-3.1-pro-preview-thinking', display:'Gemini 3.1 Pro Thinking', icon:'🧠', color:'#d4a5ff', maxTokens:8000, isThinking:true },
-                'grok-4-fast-non-reasoning': { name:'grok-4-fast-non-reasoning', display:'Grok 4 Fast', icon:'⚡', color:'#ff6b35', maxTokens:8000 },
-                'grok-4-fast-reasoning': { name:'grok-4-fast-reasoning', display:'Grok 4 Fast Reasoning', icon:'🧠', color:'#ff4500', maxTokens:8000, isThinking:true },
-                'grok-4-all': { name:'grok-4-all', display:'Grok 4 All', icon:'🦁', color:'#ff4500', maxTokens:8000 },
-                'claude-opus-4-6': { name:'claude-opus-4-6', display:'Claude Opus 4.6', icon:'📝', color:'#d4a5ff', maxTokens:16000, isSlow:true },
-                'claude-opus-4-8': { name:'claude-opus-4-8', display:'Claude Opus 4.8', icon:'📝', color:'#c084fc', maxTokens:16000, isSlow:true },
-                'deepseek-v4-flash': { name:'deepseek-v4-flash', display:'DeepSeek V4 Flash', icon:'⚡', color:'#6366f1', maxTokens:8000, isDeepSeek:true },
-                'deepseek-v4-pro': { name:'deepseek-v4-pro', display:'DeepSeek V4 Pro', icon:'💎', color:'#8b5cf6', maxTokens:8000, isDeepSeek:true }
+                'deepseek-v4-1-flash-uncensored': { name:'deepseek-v4-1-flash-uncensored', display:'DeepSeek V4.1 Flash Uncensored', icon:'⚡', color:'#6366f1', maxTokens:32000, isDeepSeek:true },
+                'venice-uncensored-1-2': { name:'venice-uncensored-1-2', display:'Venice Uncensored 1.2', icon:'💚', color:'#10b981', maxTokens:8000 },
+                'venice-uncensored-role-play': { name:'venice-uncensored-role-play', display:'Venice RolePlay', icon:'🎭', color:'#f472b6', maxTokens:8000 },
+                'deepseek-v4-1-flash': { name:'deepseek-v4-1-flash', display:'DeepSeek V4.1 Flash', icon:'⚡', color:'#4A90E2', maxTokens:32000, isDeepSeek:true },
+                'deepseek-v4-flash': { name:'deepseek-v4-flash', display:'DeepSeek V4 Flash', icon:'⚡', color:'#6366f1', maxTokens:32000, isDeepSeek:true },
+                'deepseek-v4-pro': { name:'deepseek-v4-pro', display:'DeepSeek V4 Pro', icon:'💎', color:'#8b5cf6', maxTokens:32000, isDeepSeek:true },
+                'glm-5-3-flash-uncensored': { name:'glm-5-3-flash-uncensored', display:'GLM 5.3 Flash Uncensored', icon:'🧠', color:'#00bcd4', maxTokens:16000 },
+                'gemma-4-uncensored': { name:'gemma-4-uncensored', display:'Gemma 4 Uncensored', icon:'🌸', color:'#ffaa00', maxTokens:8000 },
+                'z-ai-glm-5-3': { name:'z-ai-glm-5-3', display:'GLM 5.3', icon:'💎', color:'#14b8a6', maxTokens:16000 },
+                'kimi-k3': { name:'kimi-k3', display:'Kimi K3', icon:'🌙', color:'#a78bfa', maxTokens:16000 },
+                'grok-4-7': { name:'grok-4-7', display:'Grok 4.7', icon:'🦁', color:'#ff4500', maxTokens:16000 },
+                'qwen-3-8-max': { name:'qwen-3-8-max', display:'Qwen 3.8 Max', icon:'🐉', color:'#ef4444', maxTokens:16000 }
             };
 
-            const RESPONSES_API_URL = 'https://api.laozhang.ai/v1/responses';
-            const CHAT_API_URL = 'https://api.laozhang.ai/v1/chat/completions';
+            const RESPONSES_API_URL = 'https://ai.susubun.com/v1/responses';
+            const CHAT_API_URL = 'https://ai.susubun.com/v1/chat/completions';
             
             const FOLD_SUFFIX = '\n\n【格式要求】请用Markdown标题（### 和 ####）分章节组织回答内容，使结构清晰易读。每个章节内容要详尽完整。';
             
@@ -785,7 +787,7 @@
             // DeepSeek 加强版选项指令——重复强调格式
             const OPTIONS_SUFFIX_DEEPSEEK = '\n\n【重要：必须执行】在回答完全结束后，请在最后面另起一行，严格按以下格式生成交互选项。必须原样输出标记符号，不能省略，不能改格式：\n===OPTIONS===\nA. 选项一的内容|B. 选项二的内容|C. 选项三的内容\n===END===\n再次强调：必须包含 ===OPTIONS=== 和 ===END=== 这两行标记，选项用 | 分隔，A. B. C. 各占一个选项。';
 
-            let currentModel = 'gpt-5';
+            let currentModel = 'deepseek-v4-1-flash-uncensored';
             let customModelName = localStorage.getItem('ai_custom_model') || '';
             let isCustomModel = localStorage.getItem('ai_is_custom') === 'true';
             let history = [];
@@ -1085,7 +1087,7 @@
                     }
                     scrollToBottom();
                     history.push({ role:'assistant', content:fc, rawContent:rawText, model:currentModel, isCustom:isCustomModel, time:Date.now(), isTruncated:false, bubbleId:bid }); saveHistory();
-                    toast('✅ GPT-5 完成'+(enableOptions&&opts?' · 已生成选项':''));
+                    toast('✅ 生成完成'+(enableOptions&&opts?' · 已生成选项':''));
                 } catch (err) {
                     if (!(err.name==='AbortError' && err.message==='USER_STOP')) { if (cd) cd.innerHTML = `<div style="color:var(--accent-red)">❌ 请求失败: ${err.message}</div>`; toast('请求失败: '+err.message,'error'); }
                 } finally { els.sendBtn.disabled = false; isGenerating = false; setStatus('idle'); abortCtrl = null; if (sbtn) sbtn.style.display = 'none'; }
@@ -1246,7 +1248,7 @@
                 els.maxTokensSlider.value = maxTokensSetting; updateTokenDisplay(maxTokensSetting);
                 
                 if (isCustomModel && customModelName) { els.modelSelect.value = 'custom'; els.customModelInput.value = customModelName; els.customModelInput.classList.add('show'); currentModel = customModelName; }
-                else { if (PRESET_MODELS[localStorage.getItem('ai_model')]) currentModel = localStorage.getItem('ai_model'); else { currentModel = 'gpt-5'; localStorage.setItem('ai_model','gpt-5'); } els.modelSelect.value = currentModel; }
+                else { if (PRESET_MODELS[localStorage.getItem('ai_model')]) currentModel = localStorage.getItem('ai_model'); else { currentModel = 'deepseek-v4-1-flash-uncensored'; localStorage.setItem('ai_model','deepseek-v4-1-flash-uncensored'); } els.modelSelect.value = currentModel; }
                 updateWebSearchBadge(); updateModeUI();
                 
                 document.getElementById('btnApiKey').addEventListener('click', () => { els.apiKeyInput.value = apiKey; els.apiKeyModal.classList.add('show'); });
